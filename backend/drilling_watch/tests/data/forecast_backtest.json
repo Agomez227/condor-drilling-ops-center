@@ -1,0 +1,271 @@
+{
+ "summary": {
+  "sections": 17,
+  "wells": 8,
+  "hours": 1452,
+  "forecasts": 216,
+  "hits": 68,
+  "precision": 0.31,
+  "crossings": 134,
+  "caught": 96,
+  "recall": 0.72,
+  "per_day": 3.6,
+  "lead_median_min": 15.5
+ },
+ "sections": [
+  {
+   "file": "F-12__time__Real_Time_MWD_LWD_Mudlog_data_12_25in_Ti_20.csv",
+   "limit": 1.42,
+   "forecasts": 5,
+   "hits": 2,
+   "crossings": 10,
+   "caught": 6,
+   "hours": 144.6,
+   "leads": [
+    2,
+    9
+   ]
+  },
+  {
+   "file": "F-12__time__Real_Time_MWD_LWD_Mudlog_data_17_5in_sec_21.csv",
+   "limit": 1.393,
+   "forecasts": 10,
+   "hits": 2,
+   "crossings": 7,
+   "caught": 3,
+   "hours": 156.1,
+   "leads": [
+    3,
+    30
+   ]
+  },
+  {
+   "file": "F-12__time__Real_Time_MWD_LWD_Mudlog_data_8_5_in_sec_17.csv",
+   "limit": 1.474,
+   "forecasts": 14,
+   "hits": 5,
+   "crossings": 9,
+   "caught": 5,
+   "hours": 60.1,
+   "leads": [
+    11,
+    10,
+    40,
+    41,
+    57
+   ]
+  },
+  {
+   "file": "F-12__time__Real_Time_MWD_LWD_data_26in_section_Time_13.csv",
+   "limit": 1.187,
+   "forecasts": 10,
+   "hits": 9,
+   "crossings": 12,
+   "caught": 11,
+   "hours": 95.2,
+   "leads": [
+    10,
+    11,
+    5,
+    4,
+    21,
+    21,
+    17,
+    15,
+    15
+   ]
+  },
+  {
+   "file": "F-12__time__Real_Time_MWD_LWD_data_8_5in_Pilot_Time__22.csv",
+   "limit": 1.249,
+   "forecasts": 33,
+   "hits": 11,
+   "crossings": 18,
+   "caught": 15,
+   "hours": 96.6,
+   "leads": [
+    24,
+    3,
+    45,
+    10,
+    34,
+    5,
+    31,
+    2,
+    4,
+    23,
+    9
+   ]
+  },
+  {
+   "file": "F-14__time__12_1_4in_Section_Time_Log_48.csv",
+   "limit": 1.341,
+   "forecasts": 11,
+   "hits": 6,
+   "crossings": 12,
+   "caught": 8,
+   "hours": 44.5,
+   "leads": [
+    23,
+    20,
+    20,
+    5,
+    15,
+    6
+   ]
+  },
+  {
+   "file": "F-14__time__17_1_2in_Section_Time_Log_46.csv",
+   "limit": 1.331,
+   "forecasts": 3,
+   "hits": 2,
+   "crossings": 6,
+   "caught": 3,
+   "hours": 79.8,
+   "leads": [
+    5,
+    5
+   ]
+  },
+  {
+   "file": "F-14__time__8_1_2_in_Section_Time_Log_49.csv",
+   "limit": 1.489,
+   "forecasts": 29,
+   "hits": 7,
+   "crossings": 18,
+   "caught": 14,
+   "hours": 94.2,
+   "leads": [
+    58,
+    3,
+    35,
+    1,
+    33,
+    46,
+    3
+   ]
+  },
+  {
+   "file": "F-15A__time__12_25in_section_Time_Log_55.csv",
+   "limit": 1.387,
+   "forecasts": 0,
+   "hits": 0,
+   "crossings": 0,
+   "caught": 0,
+   "hours": 75.5,
+   "leads": []
+  },
+  {
+   "file": "F-15A__time__8_5in_Section_Time_Log_54.csv",
+   "limit": 1.461,
+   "forecasts": 9,
+   "hits": 2,
+   "crossings": 7,
+   "caught": 7,
+   "hours": 39.9,
+   "leads": [
+    6,
+    1
+   ]
+  },
+  {
+   "file": "F-15S__time__12_25in_section_Time_Log_56.csv",
+   "limit": 1.476,
+   "forecasts": 17,
+   "hits": 6,
+   "crossings": 9,
+   "caught": 8,
+   "hours": 93.2,
+   "leads": [
+    2,
+    11,
+    28,
+    19,
+    45,
+    26
+   ]
+  },
+  {
+   "file": "F-15S__time__8_5in_Section_Time_Log_57.csv",
+   "limit": 1.473,
+   "forecasts": 11,
+   "hits": 3,
+   "crossings": 7,
+   "caught": 3,
+   "hours": 194.1,
+   "leads": [
+    49,
+    14,
+    12
+   ]
+  },
+  {
+   "file": "F-4__time__Real_Time_MWD_LWD_Mudlog_Data_12_25_in_s_64.csv",
+   "limit": 1.441,
+   "forecasts": 22,
+   "hits": 3,
+   "crossings": 6,
+   "caught": 3,
+   "hours": 110.9,
+   "leads": [
+    44,
+    36,
+    50
+   ]
+  },
+  {
+   "file": "F-5__time__Real_Time_SLB_amp_Geoservices_data_12_25_73.csv",
+   "limit": 1.463,
+   "forecasts": 19,
+   "hits": 5,
+   "crossings": 7,
+   "caught": 5,
+   "hours": 104.9,
+   "leads": [
+    2,
+    4,
+    4,
+    36,
+    55
+   ]
+  },
+  {
+   "file": "F-5__time__Real_Time_SLB_amp_Geoservices_data_8_5in_72.csv",
+   "limit": 1.603,
+   "forecasts": 14,
+   "hits": 2,
+   "crossings": 3,
+   "caught": 2,
+   "hours": 25.0,
+   "leads": [
+    59,
+    16
+   ]
+  },
+  {
+   "file": "F-7__time__Real_Time_MWD_LWD_Mudlog_Data_12_25_in_s_31.csv",
+   "limit": 1.328,
+   "forecasts": 4,
+   "hits": 1,
+   "crossings": 1,
+   "caught": 1,
+   "hours": 20.8,
+   "leads": [
+    16
+   ]
+  },
+  {
+   "file": "F-9 A__time__8_5_in_Section_Time_Log_2.csv",
+   "limit": 1.425,
+   "forecasts": 5,
+   "hits": 2,
+   "crossings": 2,
+   "caught": 2,
+   "hours": 16.2,
+   "leads": [
+    44,
+    46
+   ]
+  }
+ ]
+}
