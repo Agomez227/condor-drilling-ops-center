@@ -13,11 +13,11 @@ const SCENES = {
     well: 'CND-14', limit: 1.25,
     sub: '17½" · drilling ahead', sub_es: '17½" · perforando', name_es: 'Alerta temprana de ECD',
     tracks: [
-      {title: 'Depth', w: 128, curves: [{k: 'bit', n: 'Bit Depth', q: 'len', c: '#4aa8ff', lo: 1100, hi: 1260}, {k: 'hole', n: 'Hole Depth', q: 'len', c: '#c8ccd3', lo: 1100, hi: 1260}]},
+      {title: 'Depth', w: 128, mobile: true, curves: [{k: 'bit', n: 'Bit Depth', q: 'len', c: '#4aa8ff', lo: 1100, hi: 1260}, {k: 'hole', n: 'Hole Depth', q: 'len', c: '#c8ccd3', lo: 1100, hi: 1260}]},
       {title: 'Mechanical', w: 128, curves: [{k: 'hl', n: 'Hookload', q: 'force', c: '#e5e7eb', lo: 0, hi: 150}, {k: 'wob', n: 'WOB', q: 'force', c: '#facc15', lo: 0, hi: 15}]},
       {title: 'Rotary', w: 128, curves: [{k: 'tq', n: 'Torque', q: 'torque', c: '#c084fc', lo: 0, hi: 25}, {k: 'rpm', n: 'RPM', u: 'rpm', c: '#86efac', lo: 0, hi: 200}]},
       {title: 'Hydraulics', w: 128, curves: [{k: 'spp', n: 'SPP', q: 'press', c: '#f87171', lo: 0, hi: 200}, {k: 'flow', n: 'Flow In', q: 'flow', c: '#22d3ee', lo: 0, hi: 5000}]},
-      {title: 'ECD Warning', w: 190, kind: 'ecd', curves: [{k: 'ecd', n: 'ECD', q: 'dens', c: '#34d399', lo: 1.17, hi: 1.27, smooth: 5}, {k: 'mw', n: 'Mud Weight In', q: 'dens', c: '#e2e8f0', lo: 1.17, hi: 1.27}, {k: '_limit', n: 'ECD Ref.', q: 'dens', c: '#f43f5e', lo: 1.17, hi: 1.27, nohead: true}]},
+      {title: 'ECD Warning', w: 190, kind: 'ecd', mobile: true, curves: [{k: 'ecd', n: 'ECD', q: 'dens', c: '#34d399', lo: 1.17, hi: 1.27, smooth: 5}, {k: 'mw', n: 'Mud Weight In', q: 'dens', c: '#e2e8f0', lo: 1.17, hi: 1.27}, {k: '_limit', n: 'ECD Ref.', q: 'dens', c: '#f43f5e', lo: 1.17, hi: 1.27, nohead: true}]},
     ],
     ddr: [
       {t: '2008-05-11T21:30', n: 1, x: 'Drilled 17 1/2" hole section from 1130 m to 1198 m MD. Flow 3500-4000 lpm / Rotation 120 rpm / WOB 4-7 MT / ECD 1,22 / ROP 25-35 m/hrs. Reamed half stand on connection.'},
@@ -40,9 +40,9 @@ const SCENES = {
     sub: '12¼" · drilling ahead', sub_es: '12¼" · perforando', name_es: 'Vigilancia de señal',
     tracks: [
       {title: 'Depth', w: 140, curves: [{k: 'bit', n: 'Bit Depth', q: 'len', c: '#4aa8ff', lo: 2600, hi: 2660}, {k: 'rop', n: 'ROP', q: 'rate', c: '#facc15', lo: 0, hi: 40}]},
-      {title: 'Downhole (MWD)', w: 180, curves: [{k: 'gr', n: 'Gamma Ray', u: 'gAPI', c: '#a3e635', lo: 0, hi: 160, smooth: 5, gap: true}, {k: 'ecd', n: 'ECD', q: 'dens', c: '#34d399', lo: 1.30, hi: 1.45, smooth: 5, gap: true}]},
+      {title: 'Downhole (MWD)', w: 180, mobile: true, curves: [{k: 'gr', n: 'Gamma Ray', u: 'gAPI', c: '#a3e635', lo: 0, hi: 160, smooth: 5, gap: true}, {k: 'ecd', n: 'ECD', q: 'dens', c: '#34d399', lo: 1.30, hi: 1.45, smooth: 5, gap: true}]},
       {title: 'Surface', w: 150, curves: [{k: 'spp', n: 'SPP', q: 'press', c: '#f87171', lo: 0, hi: 300}, {k: 'flow', n: 'Flow In', q: 'flow', c: '#22d3ee', lo: 0, hi: 5000}]},
-      {title: 'Signal Watch', w: 170, kind: 'signal', curves: [{k: 'dh', n: 'Downhole samples', u: '/min', c: '#5ee0f0', lo: 0, hi: 4, d: 0}, {k: '_sig', n: 'Telemetry', u: 'state', c: '#f43f5e'}]},
+      {title: 'Signal Watch', w: 170, kind: 'signal', mobile: true, curves: [{k: 'dh', n: 'Downhole samples', u: '/min', c: '#5ee0f0', lo: 0, hi: 4, d: 0}, {k: '_sig', n: 'Telemetry', u: 'state', c: '#f43f5e'}]},
     ],
     ddr: [
       {t: '2007-08-12T04:15', n: 1, x: 'Lost signal from MWD tool on connection. Started with bit on bottom and reduced pump rate to keep tool in sync. Got good signal with valid drilling parameters.'},
@@ -100,7 +100,7 @@ function smoothed(rows, k, w) {
 
 // ---------- player ----------
 const P = {scene: 'S', i: 0, playing: false, speed: 5, acc: 0, last: 0, pauseOnAlert: true, det: null, events: [], toastT: 0};
-let S, ROWS, STATES, SERIES, H = 600, TW = 0, ctx, dpr = 1;
+let S, ROWS, STATES, SERIES, H = 600, TW = 0, ctx, dpr = 1, VIS = [];
 
 function setup(key) {
   P.playing = false; P.i = 0; P.det = null; P.events = [];
@@ -111,12 +111,27 @@ function setup(key) {
   $('#appname').textContent = L(S.name, S.name_es); $('#tpl').textContent = S.template; $('#sub').textContent = L(S.sub, S.sub_es);
   renderStory();
   renderImpact(key); renderReason(); renderQuality();
-  $('#heads').innerHTML = S.tracks.map((tr, ti) => `<div class="th" style="width:${tr.w}px"><div class="tt">${tr.title}<span class="pc">+${tr.curves.length}</span></div>` +
-    tr.curves.map((c, ci) => c.nohead ? '' : `<div class="hr"><span class="mn">${c.lo != null ? fmtV(c.lo, c) : ""}</span><span class="cv" id="v${ti}_${ci}" style="color:${c.c}"><i style="background:${c.c}"></i>–</span><span class="mx">${c.hi != null ? fmtV(c.hi, c) : ''}</span><div class="cn">${c.n} (${cu(c)})</div><div class="ul" style="background:${c.c}"></div></div>`).join('') + '</div>').join('') +
-    '<div class="th" style="width:34px"><div class="tt vt">Rig Activity</div></div><div class="th" style="width:30px"><div class="tt vt">Daily Report</div></div>';
-  TW = S.tracks.reduce((a, t) => a + t.w + 4, 0) + 34 + 4 + 30;
+  buildTracks();
   $('#legend').innerHTML = [...new Set(STATES)].map(s => `<span class="lg"><i style="background:${STATE_COL[s]}"></i>${s}</span>`).join('') + '<span style="flex:1"></span><span class="lg dim">' + L('activity derived from surface data · numbered marks = rig\'s real daily report', 'actividad derivada de datos de superficie · marcas numeradas = parte diario real') + '</span>';
   reset(0); resize(); if (!document.querySelector('#start.open')) play(true); else pause();
+}
+// Responsive tracks: fit the plot width; on narrow screens keep the story's key tracks (marked mobile: true)
+function visTracks() {
+  const all = S.tracks, host = $('#appwrap'), ro = innerWidth < 900 ? 58 : 68;
+  const avail = (host.clientWidth || innerWidth) - ro - 40 - 34 - 30 - 24;
+  const sum = ts => ts.reduce((a, t) => a + t.w + 4, 0);
+  const fit = (ts, f) => ts.map(t => ({...t, w: Math.floor(t.w * f)}));
+  const fa = avail / sum(all);
+  if (fa >= 0.78) return fit(all, Math.min(1, fa));
+  const sub = all.filter(t => t.mobile);
+  return fit(sub.length ? sub : all, Math.min(1, avail / sum(sub.length ? sub : all)));
+}
+function buildTracks() {
+  VIS = visTracks();
+  $('#heads').innerHTML = VIS.map((tr, ti) => `<div class="th" style="width:${tr.w}px"><div class="tt">${tr.title}<span class="pc">+${tr.curves.length}</span></div>` +
+    tr.curves.map((c, ci) => c.nohead ? '' : `<div class="hr"><span class="mn">${c.lo != null ? fmtV(c.lo, c) : ""}</span><span class="cv" id="v${ti}_${ci}" style="color:${c.c}"><i style="background:${c.c}"></i>–</span><span class="mx">${c.hi != null ? fmtV(c.hi, c) : ''}</span><div class="cn">${c.n} (${cu(c)})</div><div class="ul" style="background:${c.c}"></div></div>`).join('') + '</div>').join('') +
+    '<div class="th" style="width:34px"><div class="tt vt">Rig Activity</div></div><div class="th" style="width:30px"><div class="tt vt">Daily Report</div></div>';
+  TW = VIS.reduce((a, t) => a + t.w + 4, 0) + 34 + 4 + 30;
 }
 const mwAt = t => { if (!ROWS || ROWS[0].mw === undefined) return null; const k = ROWS.findIndex(r => r.t === t); const v = ROWS.slice(Math.max(0, k - 9), k + 1).map(r => r.mw).filter(x => x != null).sort((x, y) => x - y); return v.length ? v[v.length >> 1] : null; };
 const LIM = () => (SCENES[CUR_TAB] && SCENES[CUR_TAB].limit) || R.ECD_LIMIT;
@@ -182,7 +197,7 @@ function readouts() {
   $('#ro_hole').textContent = fq('len', r.hole, 1); $('#ro_bit').textContent = fq('len', r.bit, 1);
   $('#ro_holek').textContent = `${L('Hole', 'Hueco')} (${un('len')})`; $('#ro_bitk').textContent = `${L('Bit', 'Broca')} (${un('len')})`;
   $('#clock').textContent = fmtT(r.t);
-  S.tracks.forEach((tr, ti) => tr.curves.forEach((c, ci) => {
+  VIS.forEach((tr, ti) => tr.curves.forEach((c, ci) => {
     let v;
     if (c.k === '_limit') v = fq('dens', LIM());
     else if (c.k === '_sig') v = P.det.s.lost ? 'LOST' : 'OK';
@@ -214,7 +229,7 @@ function draw() {
   ctx.clearRect(0, 0, TW, H);
   let x = 0;
   const ci = P.i;
-  for (const tr of S.tracks) {
+  for (const tr of VIS) {
     ctx.fillStyle = '#191a1d'; ctx.fillRect(x, 0, tr.w, H);
     ctx.strokeStyle = '#26282c'; ctx.lineWidth = 1;
     for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(x + tr.w * k / 4 + .5, 0); ctx.lineTo(x + tr.w * k / 4 + .5, H); ctx.stroke(); }
@@ -267,7 +282,7 @@ function draw() {
   // alert markers
   for (const e of P.events) {
     if (!e.type.match(/RISING|LOST|FORECAST/)) continue;
-    const tr = S.tracks.find(t => t.kind), y = Y(e.i), w = e.type === 'ECD_FORECAST';
+    const tr = VIS.find(t => t.kind), y = Y(e.i), w = e.type === 'ECD_FORECAST';
     ctx.strokeStyle = w ? '#f2a33a' : '#f43f5e'; ctx.lineWidth = 1.2; ctx.setLineDash(w ? [4, 3] : []); ctx.beginPath(); ctx.moveTo(tr._x, y); ctx.lineTo(tr._x + tr.w, y); ctx.stroke(); ctx.setLineDash([]);
     ctx.fillStyle = w ? '#2e2410' : '#3b1219'; rr(tr._x + 6, y - 22, tr.w - 12, 18, 3); ctx.fill(); ctx.stroke();
     ctx.fillStyle = w ? '#fde68a' : '#fecdd3'; ctx.font = '500 10.5px Roboto, Arial'; ctx.textAlign = 'center';
@@ -295,7 +310,7 @@ window.addEventListener('DOMContentLoaded', () => {
   $('#scrub').onclick = seek;
   $('#cv').onclick = ev => { const r = $('#cv').getBoundingClientRect(); advanceTo(Math.round((ev.clientY - r.top) / H * (ROWS.length - 1)), true); };
   document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); play(); } });
-  window.addEventListener('resize', resize);
+  window.addEventListener('resize', () => { if (SCENES[CUR_TAB] && S) { buildTracks(); readouts(); } resize(); });
   setup('S');
   showPanel('R');   // open in R·I·S·E order
 });
@@ -407,9 +422,9 @@ function renderE() {
   if (!E.sel) E.sel = new Set(offs);
   const evs = O.events.filter(e => e.w !== O.target && E.sel.has(e.w)), tgt = O.events.filter(e => e.w === O.target);
   const zones = zonesFor(evs);
-  const cols = [...offs.filter(w => E.sel.has(w)), O.target], W = 560, Hh = Math.max(380, ($('#panel').clientHeight || 760) - 170), top = 26, left = 54, cw = (W - left - 10) / cols.length;
+  const cols = [...offs.filter(w => E.sel.has(w)), O.target], W = 560, Hh = innerWidth < 900 ? 460 : Math.max(380, ($('#panel').clientHeight || 760) - 170), top = 26, left = 54, cw = (W - left - 10) / cols.length;
   const Yd = md => top + (md - O.lo) / (O.hi - O.lo) * (Hh - top - 8);
-  let g = `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" font-family="Roboto, Arial">`;
+  let g = `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" font-family="Roboto, Arial" class="esvg">`;
   for (let d = O.lo; d <= O.hi; d += 100) g += `<line x1="${left}" x2="${W - 10}" y1="${Yd(d)}" y2="${Yd(d)}" stroke="#2a2c30"/><text x="${left - 8}" y="${Yd(d) + 4}" fill="#7d828b" font-size="10.5" text-anchor="end" font-family="Roboto Mono">${fq('len', d)}</text>`;
   g += `<text x="${left - 8}" y="14" fill="#7d828b" font-size="10" text-anchor="end">MD (${un('len')})</text>`;
   zones.forEach(z => g += `<rect x="${left}" y="${Yd(z.a)}" width="${W - left - 10}" height="${Yd(z.b) - Yd(z.a)}" fill="#f2a33a" fill-opacity=".09" stroke="#f2a33a" stroke-opacity=".35" stroke-dasharray="4 4"/>`);
@@ -452,8 +467,9 @@ function renderE() {
   $('#reveal').onclick = () => { E.reveal = !E.reveal; renderE(); };
   $('#codebtn2').onclick = () => openCode('lambda');
   document.querySelectorAll('.evd').forEach(c => {
-    c.onmousemove = ev => { const e = DATA.O.events[+c.dataset.i], t = $('#tip'); t.style.display = 'block'; t.style.left = Math.min(ev.clientX + 14, innerWidth - 380) + 'px'; t.style.top = (ev.clientY + 12) + 'px'; t.innerHTML = `<b>${e.w} · ${fqu('len', e.md)} · ${OCL[e.k].n}</b><br>${e.x}<br><span style="color:#7d828b">Daily report ${e.d} · Volve ${e.v}</span>`; };
+    c.onmousemove = ev => { const e = DATA.O.events[+c.dataset.i], t = $('#tip'); t.style.display = 'block'; t.style.left = Math.max(6, Math.min(ev.clientX + 14, innerWidth - 370)) + 'px'; t.style.top = (ev.clientY + 12) + 'px'; t.innerHTML = `<b>${e.w} · ${fqu('len', e.md)} · ${OCL[e.k].n}</b><br>${e.x}<br><span style="color:#7d828b">Daily report ${e.d} · Volve ${e.v}</span>`; };
     c.onmouseleave = () => $('#tip').style.display = 'none';
+    c.onclick = ev => { c.onmousemove(ev); clearTimeout(c._t); c._t = setTimeout(() => $('#tip').style.display = 'none', 4000); };   // touch screens
   });
 }
 
