@@ -1,0 +1,17 @@
+{
+  "format": 1,
+  "license": {"type": "MIT"},
+  "developer": {"name": "Alejandra Patiño", "identifier": "condor"},
+  "application": {
+    "type": "stream",
+    "key": "condor.drilling-watch",
+    "visibility": "private",
+    "name": "Cóndor Drilling Watch",
+    "description": "ECD early warning and downhole-signal watch for tripping and drilling operations.",
+    "summary": "Real-time ECD and MWD-signal alerts",
+    "category": "analytics",
+    "segments": ["drilling"]
+  },
+  "settings": {"entrypoint": {"file": "lambda_function", "function": "lambda_handler"}, "timeout": 120, "memory": 256, "environment": {}, "runtime": "python3.11", "app": {"log_type": "time"}},
+  "datasets": {"condor#drilling-alerts": {"permissions": ["read", "write"]}, "corva#wits": {"permissions": ["read"]}}
+}
