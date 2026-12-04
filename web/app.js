@@ -119,7 +119,7 @@ function setup(key) {
   reset(0); resize(); if (!document.querySelector('#start.open')) play(true); else pause();
 }
 const mwAt = t => { if (!ROWS || ROWS[0].mw === undefined) return null; const k = ROWS.findIndex(r => r.t === t); const v = ROWS.slice(Math.max(0, k - 9), k + 1).map(r => r.mw).filter(x => x != null).sort((x, y) => x - y); return v.length ? v[v.length >> 1] : null; };
-const LIM = () => (SCENES[CUR_TAB] && SCENES[CUR_TAB].limit) || LIM();
+const LIM = () => (SCENES[CUR_TAB] && SCENES[CUR_TAB].limit) || R.ECD_LIMIT;
 const fmtV = (v, c) => v == null ? 'No Data' : (c.q ? fq(c.q, v) : (c.d != null ? v.toFixed(c.d) : Math.round(v).toLocaleString('en-US')));
 const cu = c => c.q ? un(c.q) : c.u;
 
@@ -297,6 +297,7 @@ window.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); play(); } });
   window.addEventListener('resize', resize);
   setup('S');
+  showPanel('R');   // open in R·I·S·E order
 });
 function showPanel(k) {
   CUR_TAB = k;
@@ -608,7 +609,7 @@ function renderStart() {
     <li>${L('Press <b>▶ Replay</b> — it pauses on each alert, on real data.', 'Pulsa <b>▶ Replay</b> — se detiene en cada alerta, con datos reales.')}</li>
     <li>${L('Click <b>“view the code that fired this”</b> — the exact lines of the Corva app light up.', 'Haz clic en <b>“view the code that fired this”</b> — se iluminan las líneas exactas de la app de Corva.')}</li>
     <li>${L('<b>&lt;/&gt; Code</b> shows the real Python app (corva-sdk) and its passing tests. <b>Business impact</b> sizes each problem.', '<b>&lt;/&gt; Code</b> muestra la app real en Python (corva-sdk) y sus tests. <b>Impacto al negocio</b> dimensiona cada problema.')}</li></ul></div>
-   <div class="sft"><span>${L('Cóndor Energy is fictional · real public data (Equinor Open Data Licence) · not affiliated with Corva or Equinor', 'Cóndor Energy es ficticia · datos públicos reales (Equinor Open Data Licence) · sin afiliación con Corva ni Equinor')}</span><button id="startgo">${L('Open the app →', 'Abrir la app →')}</button></div>
+   <div class="sft"><span>${L('Cóndor Energy is fictional · not affiliated with Corva or Equinor', 'Cóndor Energy es ficticia · sin afiliación con Corva ni Equinor')}<br>${L('Volve historical data: Equinor ASA, ExxonMobil Exploration &amp; Production Norway AS and Bayerngas Norge AS · <a href="https://www.equinor.com/energy/volve-data-sharing" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Volve data licence</a>', 'Datos históricos de Volve: Equinor ASA, ExxonMobil Exploration &amp; Production Norway AS y Bayerngas Norge AS · <a href="https://www.equinor.com/energy/volve-data-sharing" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Licencia de datos de Volve</a>')}</span><button id="startgo">${L('Open the app →', 'Abrir la app →')}</button></div>
    <div class="mobile-note">${L('📱 This app replays real drilling data in a desktop layout — please open this link on a computer.', '📱 Esta app reproduce datos reales de perforación en formato de escritorio — abre este link en un computador.')}</div></div>`;
   $('#startgo').onclick = () => $('#start').classList.remove('open');
   document.querySelectorAll('.t4').forEach(t => t.onclick = () => { $('#start').classList.remove('open'); showPanel(t.dataset.k); });
