@@ -610,8 +610,13 @@ function renderStart() {
     <li>${L('Click <b>“view the code that fired this”</b> — the exact lines of the Corva app light up.', 'Haz clic en <b>“view the code that fired this”</b> — se iluminan las líneas exactas de la app de Corva.')}</li>
     <li>${L('<b>&lt;/&gt; Code</b> shows the real Python app (corva-sdk) and its passing tests. <b>Business impact</b> sizes each problem.', '<b>&lt;/&gt; Code</b> muestra la app real en Python (corva-sdk) y sus tests. <b>Impacto al negocio</b> dimensiona cada problema.')}</li></ul></div>
    <div class="sft"><span>${L('Cóndor Energy is fictional · not affiliated with Corva or Equinor', 'Cóndor Energy es ficticia · sin afiliación con Corva ni Equinor')}<br>${L('Volve historical data: Equinor ASA, ExxonMobil Exploration &amp; Production Norway AS and Bayerngas Norge AS · <a href="https://www.equinor.com/energy/volve-data-sharing" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Volve data licence</a>', 'Datos históricos de Volve: Equinor ASA, ExxonMobil Exploration &amp; Production Norway AS y Bayerngas Norge AS · <a href="https://www.equinor.com/energy/volve-data-sharing" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Licencia de datos de Volve</a>')}</span><button id="startgo">${L('Open the app →', 'Abrir la app →')}</button></div>
-   <div class="mobile-note">${L('📱 This app replays real drilling data in a desktop layout — please open this link on a computer.', '📱 Esta app reproduce datos reales de perforación en formato de escritorio — abre este link en un computador.')}</div></div>`;
+   <div class="mobile-note">${L('📱 Best on a computer: it replays real drilling data in a desktop layout. On a phone, open the full app and pinch to zoom — landscape works best.', '📱 Se ve mejor en un computador: reproduce datos reales de perforación en formato de escritorio. En el celular, abre la app completa y usa dos dedos para hacer zoom — mejor en horizontal.')}<button id="mobilego">${L('Open the full app →', 'Abrir la app completa →')}</button></div></div>`;
   $('#startgo').onclick = () => $('#start').classList.remove('open');
+  $('#mobilego').onclick = () => {   // phones: switch to the desktop layout (pinch-zoom), then open the app
+    document.querySelector('meta[name=viewport]').setAttribute('content', 'width=1440');
+    document.documentElement.classList.add('desk');
+    $('#start').classList.remove('open'); setTimeout(() => { resize(); window.scrollTo(0, 0); }, 150);
+  };
   document.querySelectorAll('.t4').forEach(t => t.onclick = () => { $('#start').classList.remove('open'); showPanel(t.dataset.k); });
   document.querySelectorAll('#langbtn2 span').forEach(s => s.onclick = () => setLang(s.dataset.l));
   applyStatic();
