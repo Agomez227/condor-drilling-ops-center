@@ -46,7 +46,7 @@ pytest -q          # the parity test also needs Node.js
 
 ## Data licence
 
-Contains data from the Volve field, made available by Equinor and the former Volve licence partners under the **Equinor Open Data Licence**. The data is provided "as is" and may contain errors and omissions.
+Volve historical data: **Equinor ASA, ExxonMobil Exploration & Production Norway AS and Bayerngas Norge AS**, made available under the Equinor Open Data Licence. See the [Volve data licence](https://www.equinor.com/energy/volve-data-sharing). The data is provided "as is" and may contain errors and omissions.
 
 ---
 Alejandra Patiño · Drilling engineer
