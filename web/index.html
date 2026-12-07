@@ -256,7 +256,7 @@ html[lang=es] #alerts:empty:before{content:'Sin alertas aún en este replay.'}
 /* ---------- responsive: laptop · tablet · phone ---------- */
 @media (max-width:1360px){ body{min-width:0} }
 @media (max-width:1400px){ .main{grid-template-columns:1fr 300px} .side{display:none} .grid{overflow-x:auto} .nav .chip.ok,.nav .chip.rp{display:none} }
-@media (max-width:900px){
+@media (max-width:900px), (max-height:500px){
  html,body{height:auto} body{overflow:auto;min-height:0}
  .nav{height:auto;flex-wrap:wrap;padding:8px 12px;gap:8px}
  .nav .chip,.nav #deploybtn{display:none}
@@ -285,13 +285,14 @@ html[lang=es] #alerts:empty:before{content:'Sin alertas aún en este replay.'}
  .shd{flex-wrap:wrap}
  html,body{overflow-x:hidden}
  .foot2 .lg{white-space:normal}
- .esvg{width:100%;height:auto}
+ .esvg{width:100%;height:auto;min-width:520px}
+ .ewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
  .th .mn,.th .mx{display:none}
  .th .hr{justify-content:center}
  .tip{max-width:calc(100vw - 12px)}
 }
 /* phones: one readable column, story first (card layout) */
-@media (max-width:760px){
+@media (max-width:900px), (max-height:500px){
  body{font-size:14px}
  .main{display:flex;flex-direction:column}
  .center,.right{display:contents}
