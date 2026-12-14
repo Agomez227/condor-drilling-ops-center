@@ -1,0 +1,29 @@
+{
+  "well": "CND-14",
+  "ecd_limit_sg": 1.25,
+  "time_reference": "rig local time (UTC+2), minute resolution",
+  "depth_reference": "measured depth (MD), metres",
+  "count": 2,
+  "alerts": [
+    {
+      "id": "CND-14-20080511-2310",
+      "type": "ECD_FORECAST",
+      "time": "2008-05-11T23:10",
+      "hole_depth_m": 1185.37,
+      "bit_depth_m": 1185.37,
+      "ecd_sg": 1.2394,
+      "eta_min": 14,
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-14-20080511-2310"
+    },
+    {
+      "id": "CND-14-20080512-0051",
+      "type": "ECD_FORECAST",
+      "time": "2008-05-12T00:51",
+      "hole_depth_m": 1223.62,
+      "bit_depth_m": 1223.62,
+      "ecd_sg": 1.2435,
+      "eta_min": 16,
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-14-20080512-0051"
+    }
+  ]
+}

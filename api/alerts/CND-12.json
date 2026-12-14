@@ -1,0 +1,128 @@
+{
+  "well": "CND-12",
+  "ecd_limit_sg": 1.4,
+  "time_reference": "rig local time (UTC+2), minute resolution",
+  "depth_reference": "measured depth (MD), metres",
+  "count": 14,
+  "alerts": [
+    {
+      "id": "CND-12-20070812-0427",
+      "type": "DOWNHOLE_SIGNAL_LOST",
+      "time": "2007-08-12T04:27",
+      "hole_depth_m": 2616.51,
+      "bit_depth_m": 2616.51,
+      "since": "2007-08-12T04:23",
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0427"
+    },
+    {
+      "id": "CND-12-20070812-0441",
+      "type": "DOWNHOLE_SIGNAL_RESTORED",
+      "time": "2007-08-12T04:41",
+      "hole_depth_m": 2616.79,
+      "bit_depth_m": 2608.98,
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0441"
+    },
+    {
+      "id": "CND-12-20070812-0620",
+      "type": "DOWNHOLE_SIGNAL_LOST",
+      "time": "2007-08-12T06:20",
+      "hole_depth_m": 2642.5,
+      "bit_depth_m": 2635.55,
+      "since": "2007-08-12T06:16",
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0620"
+    },
+    {
+      "id": "CND-12-20070812-0622",
+      "type": "DOWNHOLE_SIGNAL_RESTORED",
+      "time": "2007-08-12T06:22",
+      "hole_depth_m": 2642.5,
+      "bit_depth_m": 2626.59,
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0622"
+    },
+    {
+      "id": "CND-12-20070812-0702",
+      "type": "DOWNHOLE_SIGNAL_LOST",
+      "time": "2007-08-12T07:02",
+      "hole_depth_m": 2648.21,
+      "bit_depth_m": 2648.21,
+      "since": "2007-08-12T06:58",
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0702"
+    },
+    {
+      "id": "CND-12-20070812-0709",
+      "type": "DOWNHOLE_SIGNAL_RESTORED",
+      "time": "2007-08-12T07:09",
+      "hole_depth_m": 2648.26,
+      "bit_depth_m": 2642.17,
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0709"
+    },
+    {
+      "id": "CND-12-20070812-0715",
+      "type": "DOWNHOLE_SIGNAL_LOST",
+      "time": "2007-08-12T07:15",
+      "hole_depth_m": 2648.26,
+      "bit_depth_m": 2638.53,
+      "since": "2007-08-12T07:11",
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0715"
+    },
+    {
+      "id": "CND-12-20070812-0718",
+      "type": "DOWNHOLE_SIGNAL_RESTORED",
+      "time": "2007-08-12T07:18",
+      "hole_depth_m": 2648.26,
+      "bit_depth_m": 2636.38,
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0718"
+    },
+    {
+      "id": "CND-12-20070812-0743",
+      "type": "DOWNHOLE_SIGNAL_LOST",
+      "time": "2007-08-12T07:43",
+      "hole_depth_m": 2648.26,
+      "bit_depth_m": 2647.21,
+      "since": "2007-08-12T07:39",
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0743"
+    },
+    {
+      "id": "CND-12-20070812-0746",
+      "type": "DOWNHOLE_SIGNAL_RESTORED",
+      "time": "2007-08-12T07:46",
+      "hole_depth_m": 2648.26,
+      "bit_depth_m": 2644.66,
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0746"
+    },
+    {
+      "id": "CND-12-20070812-0806",
+      "type": "DOWNHOLE_SIGNAL_LOST",
+      "time": "2007-08-12T08:06",
+      "hole_depth_m": 2648.26,
+      "bit_depth_m": 2637.57,
+      "since": "2007-08-12T08:02",
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0806"
+    },
+    {
+      "id": "CND-12-20070812-0811",
+      "type": "DOWNHOLE_SIGNAL_RESTORED",
+      "time": "2007-08-12T08:11",
+      "hole_depth_m": 2648.26,
+      "bit_depth_m": 2628.51,
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0811"
+    },
+    {
+      "id": "CND-12-20070812-0822",
+      "type": "DOWNHOLE_SIGNAL_LOST",
+      "time": "2007-08-12T08:22",
+      "hole_depth_m": 2648.26,
+      "bit_depth_m": 2612.26,
+      "since": "2007-08-12T08:18",
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0822"
+    },
+    {
+      "id": "CND-12-20070812-0828",
+      "type": "DOWNHOLE_SIGNAL_RESTORED",
+      "time": "2007-08-12T08:28",
+      "hole_depth_m": 2648.26,
+      "bit_depth_m": 2620.38,
+      "open_in_condor": "https://agomez227.github.io/condor-drilling-ops-center/#CND-12-20070812-0828"
+    }
+  ]
+}
