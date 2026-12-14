@@ -1,0 +1,18 @@
+{
+  "api": "Cóndor Drilling Watch · alerts (read-only)",
+  "operator": "Cóndor Energy (fictional operator, real public well data)",
+  "time_reference": "rig local time (UTC+2), minute resolution",
+  "depth_reference": "measured depth (MD), metres",
+  "wells": [
+    {
+      "well": "CND-12",
+      "alerts": 14,
+      "url": "https://agomez227.github.io/condor-drilling-ops-center/api/alerts/CND-12.json"
+    },
+    {
+      "well": "CND-14",
+      "alerts": 2,
+      "url": "https://agomez227.github.io/condor-drilling-ops-center/api/alerts/CND-14.json"
+    }
+  ]
+}
