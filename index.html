@@ -1222,5 +1222,23 @@ function renderQuality() {
    <div class="d2">${L(`Backtest with the same rule on ${B.wells} Volve wells, ${B.sections} sections, ${B.hours.toLocaleString('en-US')} h of ECD (each section's own high level as limit). That's why it is a <b>watch</b>, not an alarm — with a client I'd calibrate it on their limits before going live.`,
      `Backtest con la misma regla en ${B.wells} pozos de Volve, ${B.sections} secciones, ${B.hours.toLocaleString('en-US')} h de ECD (con el nivel alto de cada sección como límite). Por eso es una <b>vigilancia</b>, no una alarma — con un cliente la calibraría con sus límites antes de activarla.`)}</div>`;
 }
+
+// ================= v3.6 · Deep links from other apps: #CND-14-20080512-0051 opens that alert =================
+// Other apps read /api/alerts/<well>.json and link back with the alert id as the page hash.
+function openAlertLink() {
+  const m = /^#(CND-\d+)-(\d{4})(\d{2})(\d{2})-(\d{2})(\d{2})/.exec(location.hash || '');
+  if (!m) return;
+  const t = `${m[2]}-${m[3]}-${m[4]}T${m[5]}:${m[6]}`;
+  const k = Object.keys(SCENES).find(x => (SCENES[x].well || 'CND-12') === m[1] && SCENES[x].rows.some(r => r.t === t));
+  if (!k) return;
+  $('#start').classList.remove('open');
+  showPanel(k);
+  pause();
+  advanceTo(ROWS.findIndex(r => r.t === t), true);
+  pause();
+  const ev = P.events[P.events.length - 1]; if (ev) setAlert(ev);
+}
+window.addEventListener('hashchange', openAlertLink);
+window.addEventListener('load', () => setTimeout(openAlertLink, 50));
 </script>
 </body></html>

@@ -30,6 +30,18 @@ web/                           Source of the web app (rules.js mirrors rules.py 
 tools/                         Scripts used to prepare minute-level replays from the Volve files
 ```
 
+## Alerts API (read-only) and deep links
+
+Other apps can read Cóndor's alerts and link back to them. Both are static files served by GitHub Pages. **Full specification, for people and AI assistants: [`api/README.md`](api/README.md).**
+
+| What | Where |
+|---|---|
+| List of wells | `api/index.json` |
+| Alerts of one well | `api/alerts/<well>.json` (for example `api/alerts/CND-14.json`) |
+| Open an alert in Cóndor | `index.html#<alert id>` (for example `#CND-14-20080512-0051`) |
+
+Each alert carries its type, time (rig local time, UTC+2), the hole and bit depth at that minute (metres MD) and its link back. The files are produced by `tools/build_api.py`, which runs the same rules as the Corva app (`backend/drilling_watch/rules.py`) over the replays shown in the web app.
+
 ## Run the tests
 
 ```bash
